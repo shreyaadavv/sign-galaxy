@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Galaxy — Phase 0 Camera Prototype</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot"></span>
+          <strong>Sign Galaxy</strong>
+          <span class="tag">Phase 0 Prototype</span>
+        </div>
+        <div class="status-pills">
+          <span id="pose-status" class="pill">Pose: waiting</span>
+          <span id="hand-status" class="pill">Hands: 0</span>
+        </div>
+      </header>
+
+      <div id="placeholder-banner" class="banner-warn">
+        PLACEHOLDER TEST SIGN — NOT REAL ISL. Record your own 1-word template below to test a real sign.
+      </div>
+
+      <main class="stage-wrap">
+        <!-- Permission Explainer -->
+        <section id="permission-card" class="card permission-card">
+          <h1>One-Word Camera Prototype</h1>
+          <p>
+            This prototype tests <strong>MediaPipe Pose + Hands</strong>, shoulder-aligned
+            <strong>Ghost Hands</strong>, and <strong>DTW matching</strong>.
+          </p>
+          <p class="privacy-note">
+            Your camera stays on your device. No video or images are uploaded anywhere.
+          </p>
+          <button id="btn-enable-cam" class="btn btn-primary">
+            Allow Camera &amp; Start
+          </button>
+          <p id="cam-error" class="error-text hidden"></p>
+        </section>
+
+        <!-- Camera Stage -->
+        <section id="camera-stage" class="camera-stage hidden">
+          <div class="word-header">
+            <span class="label">Sign this word:</span>
+            <h2 id="active-word">WAVE_TEST</h2>
+          </div>
+
+          <div class="video-box">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="countdown-overlay" class="countdown hidden">3</div>
+          </div>
+
+          <div id="result-banner" class="result-banner hidden"></div>
+
+          <div class="controls">
+            <button id="btn-replay" class="btn">Replay Ghost</button>
+            <button id="btn-slow" class="btn">Slow Motion: OFF</button>
+            <button id="btn-guide" class="btn btn-active">Guide: ON</button>
+            <button id="btn-your-turn" class="btn btn-primary">Your Turn (3-2-1)</button>
+          </div>
+
+          <div class="card recorder-card">
+            <h3>Test with a Real 1-Word Sign (On-Device)</h3>
+            <p class="small">
+              Record your own 1.5s sign template using Pose + Hands so you can test DTW with a real sign.
+            </p>
+            <div class="recorder-row">
+              <input
+                id="custom-word-input"
+                type="text"
+                placeholder="Word (e.g. HELLO)"
+                maxlength="24"
+              />
+              <button id="btn-record-template" class="btn btn-copper">
+                Record Template
+              </button>
+              <button id="btn-reset-placeholder" class="btn">
+                Reset Placeholder
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
