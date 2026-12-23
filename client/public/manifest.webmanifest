@@ -1,0 +1,17 @@
+{
+  "name": "Sign Galaxy",
+  "short_name": "Sign Galaxy",
+  "description": "Learn, practise and communicate in Indian Sign Language with an expressive 3D robot guide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E1230",
+  "theme_color": "#0E1230",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

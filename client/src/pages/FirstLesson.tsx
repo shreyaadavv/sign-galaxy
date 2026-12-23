@@ -104,9 +104,7 @@ export function FirstLesson() {
               <Button
                 variant="visor"
                 size="lg"
-                onClick={() =>
-                  alert('Sign Up & Galaxy Map will connect here in Phase 4! Your guest XP is already saved.')
-                }
+                onClick={() => navigate('/auth')}
               >
                 Sign up to save progress
               </Button>

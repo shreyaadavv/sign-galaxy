@@ -160,7 +160,7 @@ export function HomePage() {
   }
 
   function handleHaveAccount() {
-    setNotice('Login & Galaxy Map will open here in Phase 4!');
+    navigate('/auth');
   }
 
   return (
