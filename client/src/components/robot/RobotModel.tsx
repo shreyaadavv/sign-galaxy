@@ -23,6 +23,7 @@ interface PivotRefs {
 
 export function RobotModel({ mood, pointer, reducedMotion = false }: RobotModelProps) {
   const gltf = useGLTF('/models/robot.glb');
+  const scene = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const pivotsRef = useRef<PivotRefs>({
     root: null,
     torso: null,
@@ -46,9 +47,7 @@ export function RobotModel({ mood, pointer, reducedMotion = false }: RobotModelP
   }, []);
 
   useEffect(() => {
-    const scene = gltf.scene;
-
-    // Locate rig pivots
+    // Locate rig pivots on this cloned instance
     pivotsRef.current = {
       root: scene.getObjectByName('Robot_Root') ?? scene,
       torso: scene.getObjectByName('Torso_Pivot') ?? null,
@@ -100,7 +99,7 @@ export function RobotModel({ mood, pointer, reducedMotion = false }: RobotModelP
     return () => {
       faceTexture.dispose();
     };
-  }, [gltf.scene, faceTexture]);
+  }, [scene, faceTexture]);
 
   const blinkRef = useRef({ nextBlink: 2.5, amount: 0 });
 
@@ -281,7 +280,7 @@ export function RobotModel({ mood, pointer, reducedMotion = false }: RobotModelP
     }
   });
 
-  return <primitive object={gltf.scene} scale={0.82} position={[0, -1.05, 0]} />;
+  return <primitive object={scene} scale={0.82} position={[0, -1.05, 0]} />;
 }
 
 useGLTF.preload('/models/robot.glb');
