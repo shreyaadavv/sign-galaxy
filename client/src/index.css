@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space: #0E1230;
+  --color-panel: #1A2048;
+  --color-panel-border: #2B346F;
+  --color-shell: #F8F8FA;
+  --color-visor: #FFDD76;
+  --color-visor-shadow: #C29E32;
+  --color-copper: #EABCA6;
+  --color-copper-shadow: #B5866E;
+  --color-aurora: #4FD1B5;
+  --color-aurora-shadow: #2D9A82;
+  --color-mars: #FF7A66;
+  --color-mars-shadow: #C24B3A;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #0E1230;
+  color: #F8F8FA;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+/* 3-layer starfield drift keyframes */
+@keyframes star-drift-slow {
+  from { transform: translateY(0); }
+  to { transform: translateY(-40px); }
+}
+
+@keyframes star-drift-mid {
+  from { transform: translateY(0); }
+  to { transform: translateY(-70px); }
+}
+
+@keyframes star-drift-fast {
+  from { transform: translateY(0); }
+  to { transform: translateY(-110px); }
+}
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.star-layer-1 { animation: star-drift-slow 28s linear infinite alternate; }
+.star-layer-2 { animation: star-drift-mid 18s linear infinite alternate; }
+.star-layer-3 { animation: star-drift-fast 11s linear infinite alternate; }
+.orbit-spin { animation: orbit-spin 4.5s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .star-layer-1,
+  .star-layer-2,
+  .star-layer-3,
+  .orbit-spin {
+    animation: none !important;
+  }
+}
