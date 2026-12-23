@@ -17,6 +17,7 @@ export function MirrorPractice() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const camCanvasRef = useRef<HTMLCanvasElement>(null);
   const guideCanvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const detectorRef = useRef<VisionDetector | null>(null);
   const shouldersRef = useRef<PoseShoulders>({
     leftShoulder: null,
@@ -38,13 +39,16 @@ export function MirrorPractice() {
       video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
       audio: false,
     });
-    if (videoRef.current) {
-      videoRef.current.srcObject = stream;
-      await videoRef.current.play();
-    }
+    streamRef.current = stream;
     detectorRef.current = await initVision();
     setCamReady(true);
   }
+
+  useEffect(() => {
+    if (!camReady || !streamRef.current || !videoRef.current) return;
+    videoRef.current.srcObject = streamRef.current;
+    videoRef.current.play().catch(() => {});
+  }, [camReady]);
 
   useEffect(() => {
     let raf = 0;

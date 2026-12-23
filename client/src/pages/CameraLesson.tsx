@@ -55,6 +55,7 @@ export function CameraLesson() {
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
   const detectorRef = useRef<VisionDetector | null>(null);
   const ghostStartRef = useRef<number>(performance.now());
   const modeRef = useRef<'idle' | 'attempt'>('idle');
@@ -96,10 +97,7 @@ export function CameraLesson() {
         video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
         audio: false,
       });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
-      }
+      streamRef.current = stream;
       detectorRef.current = await initVision();
       setCamReady(true);
       setRobotMood('scanning');
@@ -108,6 +106,12 @@ export function CameraLesson() {
       setCamError(`Camera or MediaPipe error: ${(err as Error).message}`);
     }
   }
+
+  useEffect(() => {
+    if (!camReady || !streamRef.current || !videoRef.current) return;
+    videoRef.current.srcObject = streamRef.current;
+    videoRef.current.play().catch(() => {});
+  }, [camReady]);
 
   useEffect(() => {
     if (!camReady) return;

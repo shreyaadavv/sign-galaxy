@@ -94,6 +94,12 @@ export function SignMessage() {
   }
 
   useEffect(() => {
+    if (!camReady || !streamRef.current || !videoRef.current) return;
+    videoRef.current.srcObject = streamRef.current;
+    videoRef.current.play().catch(() => {});
+  }, [camReady]);
+
+  useEffect(() => {
     if (!camReady) return;
     let raf = 0;
 
