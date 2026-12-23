@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Starfield } from '../components/ui/Starfield';
@@ -13,6 +14,7 @@ import { Footer } from '../components/home/Footer';
 gsap.registerPlugin(ScrollTrigger);
 
 export function HomePage() {
+  const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -154,7 +156,7 @@ export function HomePage() {
   }, []);
 
   function handleStartJourney() {
-    setNotice('Onboarding & First Lesson will open here in Phase 3!');
+    navigate('/onboarding');
   }
 
   function handleHaveAccount() {
